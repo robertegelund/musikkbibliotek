@@ -30,20 +30,16 @@ class Spilleliste:
         sang.spill()
 
     def spillAlle(self):
-        for Sang in self._sanger:
-            Sang.spill()
+        for sang in self._sanger:
+            sang.spill()
 
     def finnSang(self, tittel):
-        for Sang in self._sanger:
-            if Sang.sjekkTittel(tittel):
+        for sang in self._sanger:
+            if sang.sjekkTittel(tittel):
                 # Returnerer første sang som oppfyller tittelkriteriet
-                return Sang
+                return sang
         # None vil kun returneres dersom ingen sanger er funnet i sanglista
         return None
 
     def hentArtistUtvalg(self, artistnavn):
-        sangUtvalg = []
-        for Sang in self._sanger:
-            if Sang.sjekkArtist(artistnavn):
-                sangUtvalg.append(Sang)
-        return sangUtvalg
+        return [sang for sang in self._sanger if sang.sjekkArtist(artistnavn)]
