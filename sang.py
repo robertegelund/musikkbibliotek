@@ -9,8 +9,9 @@ class Sang:
 
     def sjekkArtist(self, navn):
         # Lager lister av navn og artist. Splittes ved mellomrom.
-        delArtistListe = self._artist.split()
-        delNavneListe = navn.split()
+        # Små/store bokstaver ignoreres, som i sjekkTittel.
+        delArtistListe = self._artist.lower().split()
+        delNavneListe = navn.lower().split()
         # Sammenligner elementene i delArtistListe og delNavneListe
         for delNavn in delNavneListe:
             if delNavn in delArtistListe:

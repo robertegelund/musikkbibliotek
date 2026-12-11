@@ -21,11 +21,9 @@ def hovedprogram():
     print()
     
     funnetSang = allMusikk.finnSang("Mil etter mil")
-    if funnetSang is not None:
-        print("Fant sangen:")
-        allMusikk.spillSang(funnetSang)
-    else:
-        print("Fant ikke sangen\n")
+    assert funnetSang is not None, "Fant ikke sangen 'Mil etter mil'"
+    print("Fant sangen:")
+    allMusikk.spillSang(funnetSang)
     assert(funnetSang in allMusikk.hentArtistUtvalg("Jahn"))
     print()
     
