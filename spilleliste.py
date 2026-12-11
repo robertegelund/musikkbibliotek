@@ -13,9 +13,11 @@ class Spilleliste:
                 # Hopper over tomme linjer (f.eks. tom linje sist i filen)
                 if not linje:
                     continue
-                tittelOgArtist = linje.split(";")
-                tittel = tittelOgArtist[0]
-                artist = tittelOgArtist[1]
+                tittel, skilletegn, artist = linje.partition(";")
+                # Hopper over linjer som ikke har formatet tittel;artist
+                if not skilletegn:
+                    print(f"Hopper over ugyldig linje i {filnavn}: {linje}")
+                    continue
                 self._sanger.append(Sang(artist, tittel))
 
     def leggTilSang(self, nySang):
