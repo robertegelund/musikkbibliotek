@@ -13,9 +13,8 @@ def hovedprogram():
     assert(sang1.sjekkArtist("Lord Gaga"))        
     print("Tester sjekkArtist med 'Sadley'")						# False
     assert(not sang1.sjekkArtist("Sadley"))       
-    print("Tester sjekkArtist med 'Sadley'")	
-    assert(not sang1.sjekkArtist("a"))                              # False
     print("Tester sjekkArtist med 'a'")	
+    assert(not sang1.sjekkArtist("a"))                              # False
 
     
     # Metoden sjekkTittel
