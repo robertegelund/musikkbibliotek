@@ -6,14 +6,17 @@ class Spilleliste:
         self._navn = listenavn
 
     def lesFraFil(self, filnavn):
-        musikk = open(filnavn)
         # Splitter linjene i musikkfilen samt oppretter sangobjekt per linje
-        for linje in musikk:
-            tittelOgArtist = linje.strip().split(";")
-            tittel = tittelOgArtist[0]
-            artist = tittelOgArtist[1]
-            sang = Sang(artist, tittel)
-            self._sanger.append(sang)
+        with open(filnavn) as musikk:
+            for linje in musikk:
+                linje = linje.strip()
+                # Hopper over tomme linjer (f.eks. tom linje sist i filen)
+                if not linje:
+                    continue
+                tittelOgArtist = linje.split(";")
+                tittel = tittelOgArtist[0]
+                artist = tittelOgArtist[1]
+                self._sanger.append(Sang(artist, tittel))
 
     def leggTilSang(self, nySang):
         self._sanger.append(nySang)
